@@ -555,7 +555,7 @@ footer{background:var(--bezel);border-top:2px solid var(--panel-light);padding:c
 
       <!-- NODE 4 -->
       <div class="jnode reveal">
-        <div class="jnode-year">2024 — LEVEL 04</div>
+        <div class="jnode-year">LEVEL 03 - 2024</div>
         <div class="jnode-card" >
           <div class="jnode-head">
             <h3 class="jnode-title">FIRST SHIP: RUSH — TEST YOUR REFLEX</h3>
@@ -582,7 +582,7 @@ footer{background:var(--bezel);border-top:2px solid var(--panel-light);padding:c
 
       <!-- NODE 4 -->
       <div class="jnode reveal">
-        <div class="jnode-year">2025 — LEVEL 05</div>
+        <div class="jnode-year">LEVEL 04 - 2025</div>
         <div class="jnode-card" >
           <div class="jnode-head">
             <h3 class="jnode-title">SECOND SHIP: TOTO'S SHOOTING RANGE</h3>
@@ -822,10 +822,10 @@ footer{background:var(--bezel);border-top:2px solid var(--panel-light);padding:c
     <p class="footer-sub">Got a project, a job, or a bug to report? Drop a line.</p>
     <p class="insert-coin">PRESS START TO CONTINUE → ajithnair05039@gmail.com</p>
     <div class="social-row">
-      <a href="mailto:ajithnair05039@gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Email">
+      <a href="https://mail.google.com/mail/?view=cm&to=ajithnair05039@gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Email">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 6l9 7 9-7"/></svg>
       </a>
-      <a href="https://github.com/yourhandle" target="_blank" rel="noopener" aria-label="GitHub">
+      <a href="https://github.com/Syndicatedevloper07" target="_blank" rel="noopener" aria-label="GitHub">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5c0-1 .1-1.4-.5-2 2-.2 4-1 4-4.5 0-1-.4-2-1-2.7.1-.3.5-1.5-.1-3-1.5-.5-3 1-3 1a8 8 0 0 0-4-0s-1.5-1.5-3-1c-.6 1.5-.2 2.7-.1 3-.6.7-1 1.7-1 2.7 0 3.5 2 4.3 4 4.5-.3.3-.5.7-.5 1.3v4"/></svg>
       </a>
       <a href="https://www.linkedin.com/in/ajith-bhaskaran-404600297/" target="_blank" rel="noopener" aria-label="LinkedIn">
@@ -960,9 +960,16 @@ controls.enableDamping=true;controls.dampingFactor=0.08;
 controls.minDistance=2.2;controls.maxDistance=9;
 controls.autoRotate=true;controls.autoRotateSpeed=1.4;
 scene.add(new THREE.AmbientLight(0x6655aa,0.6));
-const key=new THREE.DirectionalLight(0xffffff,1.4);key.position.set(4,5,3);scene.add(key);
-const rim1=new THREE.PointLight(0xff2e63,6,12);rim1.position.set(-3,1,-2);scene.add(rim1);
-const rim2=new THREE.PointLight(0x08d9d6,6,12);rim2.position.set(3,-1,2);scene.add(rim2);
+scene.add(new THREE.AmbientLight(0xffffff, 2.2));
+// Strong key light from upper-front-right
+const key=new THREE.DirectionalLight(0xffffff,3.5);key.position.set(5,6,4);scene.add(key);
+// Fill light from the left so shadows stay soft, not black
+const fill=new THREE.DirectionalLight(0xddeeff,1.8);fill.position.set(-4,2,3);scene.add(fill);
+// Back light to give depth/rim on the model
+const back=new THREE.DirectionalLight(0xffffff,1.2);back.position.set(0,3,-5);scene.add(back);
+// Coloured accent points — lower intensity, just for flavour
+const rim1=new THREE.PointLight(0xff2e63,3,14);rim1.position.set(-3,2,-2);scene.add(rim1);
+const rim2=new THREE.PointLight(0x08d9d6,3,14);rim2.position.set(3,-1,3);scene.add(rim2);
 const grid=new THREE.GridHelper(8,16,0x2a1450,0x1b0b34);grid.position.y=-1.3;scene.add(grid);
 let currentModel=null;
 
@@ -1030,3 +1037,4 @@ resizeRenderer();loadModel('thruster');animate();
 </script>
 </body>
 </html>
+
